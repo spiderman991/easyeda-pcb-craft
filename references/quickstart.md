@@ -1,6 +1,26 @@
-# 第一次连接嘉立创 EDA 专业版
+# 安装 Skill 与连接嘉立创 EDA 专业版
 
-先准备 [Python 3.9 或以上](https://www.python.org/downloads/)，解压整个技能包。Windows 双击根目录的 [START.cmd](../START.cmd) 即可选功能。完成一个动作后会回到菜单，按 0 退出。其他系统在解压目录运行 `python3 scripts/eda.py`。下文命令中的 `python` 可按系统换成 `python3` 或 `py -3`。
+[返回首页复制指令](../README.md) · [桌面端](#桌面端) · [浏览器端](#浏览器端) · [连接排查](#怎么确认连上了)
+
+## 安装到当前智能体
+
+1. 获取[完整仓库](https://github.com/spiderman991/easyeda-pcb-craft.git)，或[下载 ZIP](https://github.com/spiderman991/easyeda-pcb-craft/archive/refs/heads/main.zip) 并解压。保留全部文件，进入包含 [SKILL.md](../SKILL.md) 的根目录。
+2. 用 `python --version` 确认有 [Python 3.9 或以上](https://www.python.org/downloads/)。下文的 `python` 可换成 `python3` 或 `py -3`。脚本只用标准库。
+3. 按当前智能体选择下面一行，安装一次即可。
+
+| 智能体 | 在仓库根目录执行 |
+|---|---|
+| Codex | `python -B scripts/install_skill.py --target codex` |
+| Claude Code | `python -B scripts/install_skill.py --target claude` |
+| 其他支持 [Agent Skills](https://agentskills.io/) 的工具 | 按工具的技能安装说明导入完整目录，确保入口为 `easyeda-pcb-craft/SKILL.md` |
+
+**验证安装**　安装器返回 `installed` 或 `unchanged` 后，进入返回的 `path` 目录，确认能读取 `SKILL.md`，并运行 `python -B scripts/eda.py --help`。用其他工具时在实际安装目录做相同检查。报告安装位置和检查结果。只安装时到此结束，无需连接或操作工程。新开对话后即可使用[首页的画板指令](../README.md)。
+
+安装器遇到不同版本会保留原件。请先对比差异，保留本地修改，避免重复安装。仅想给单个 Codex 项目安装时，在目标项目根目录用安装脚本的绝对路径加 `--target project`，会写入该项目的 `.agents/skills/`。所有安装目标均支持 `--dry-run` 预演。
+
+## 连接编辑器
+
+Windows 双击根目录的 [START.cmd](../START.cmd) 即可选功能。完成一个动作后会回到菜单，按 0 退出。其他系统在技能目录运行 `python3 scripts/eda.py`。已安装的用户可直接运行下表中的连接命令。
 
 **只选一条连接路径。** AI 助手及命令行要能在使用 EDA 的电脑上运行。如果只能在远程环境运行，请先用[离线工具](offline-tools.md)分析导出的工程。无需向公网开放本机服务。
 

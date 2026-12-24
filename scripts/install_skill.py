@@ -14,9 +14,14 @@ SOURCE = Path(__file__).resolve().parents[1]
 TARGETS = ("codex", "project", "claude")
 # Keep this list explicit. A working copy may also contain board data or local scripts.
 FILES = (
-    ".gitignore", "LICENSE", "README.md", "SKILL.md", "START.cmd",
+    ".gitignore", "LICENSE", "README.md", "GALLERY.md", "SKILL.md", "START.cmd",
     "agents/openai.yaml",
-    "references/editor-operations.md", "references/intake.md",
+    "assets/boards-preview.png", "assets/foc-front-3d.png", "assets/foc-back-3d.png",
+    "assets/foc-top-layer.png", "assets/foc-inner-layer.png", "assets/dock-layout.png",
+    "assets/dock-3d.png", "assets/mp6540-front-3d.png", "assets/mp6540-back-3d.png",
+    "assets/mp6540-pcb.png", "assets/mp6540-schematic.png", "assets/foc-6-layer-pcb.png",
+    "assets/stspin32g4-schematic.png", "assets/three-phase-bridge.png",
+    "references/editor-operations.md", "references/examples.md", "references/intake.md",
     "references/local-edits.md", "references/offline-tools.md",
     "references/placement-routing.md", "references/power-sensing.md",
     "references/quickstart.md", "references/verification.md",
