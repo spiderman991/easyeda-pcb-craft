@@ -1,0 +1,4 @@
+interface:
+  display_name: "嘉立创 EDA 专业版 PCB 设计"
+  short_description: "连接桌面或网页专业版，完成布局布线、局部改板、只读审板与交付复核"
+  default_prompt: "使用 $easyeda-pcb-craft 只读检查当前 PCB 的层叠、关键回路、布线和丝印，列出定位依据及未验证项。"

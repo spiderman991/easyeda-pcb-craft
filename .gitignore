@@ -1,0 +1,30 @@
+# Local tests
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Private projects, intermediate data and manufacturing files
+.easyeda/
+*.eprj*
+*.epro*
+*.epru
+*.epcb*
+*.esch*
+*.elib
+*.zip
+*.step
+*.stp
+*.gbr
+*.drl
+*.csv
+*.json
+*.jsonl
+*.log
+.env
+.env.*
+private/
+backups/
+output/
