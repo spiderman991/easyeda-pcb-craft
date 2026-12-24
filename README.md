@@ -1,14 +1,14 @@
 # 嘉立创 EDA 专业版 PCB 设计 Skill
 
-[**下载 ZIP**](https://github.com/spiderman991/easyeda-pcb-craft/archive/refs/heads/main.zip) · [第一次连接](#第一次连上-pcb) · [离线练习](#离线练习) · [常见问题](#常见问题) · [反馈问题](https://github.com/spiderman991/easyeda-pcb-craft/issues)
+[**下载 ZIP**](https://github.com/spiderman991/easyeda-pcb-craft/archive/refs/heads/main.zip) · [第一次连接](#第一次连上-pcb) · [Codex 绘板对话](#codex-绘板对话) · [常见问题](#常见问题) · [反馈问题](https://github.com/spiderman991/easyeda-pcb-craft/issues)
 
 EasyEDA Pro PCB layout and review skill for Codex and Claude Code. Includes a desktop CLI adapter, a browser connector setup tool, and two offline PCB inspection tools. Instructions are in Simplified Chinese.
 
-**easyeda-pcb-craft** 是一个中文 Agent Skill，内置桌面和网页两种连接入口，以及两款离线检查工具。让支持 `SKILL.md` 的助手按当前工程做布局、续接走线、局部修改和审查，并给出能在编辑器中复查的依据。
+**easyeda-pcb-craft** 是一个中文 Agent Skill，内置桌面和网页两种连接入口，让支持 `SKILL.md` 的助手按当前工程做布局、续接走线、局部修改和审查，并给出能在编辑器中复查的依据。
 
 例如，当你说“只改我刚画的那几根线”，助手需要先分清哪版、哪块板、哪段支路。改过之后还要查旁边的线、弧、过孔、泪滴和铜是否按预期保留。**电气检查与布线工整度各有一份结论。**
 
-[快速上手](references/quickstart.md) · [技能入口](SKILL.md) · [实操命令](references/editor-operations.md) · [离线工具](references/offline-tools.md) · [MIT 许可](LICENSE)
+[快速上手](references/quickstart.md) · [技能入口](SKILL.md) · [实操命令](references/editor-operations.md) · [MIT 许可](LICENSE)
 
 ## 从这里开始
 
@@ -16,8 +16,6 @@ EasyEDA Pro PCB layout and review skill for Codex and Claude Code. Includes a de
 |---|---|---|
 | 已打开专业版客户端 | 菜单 **5 → 1** | 返回当前 PCB 的文档 ID 和器件数 |
 | 只用浏览器，没装客户端 | 菜单 **5 → 2**，导入扩展后选 **3** | 返回当前浏览器窗口及 PCB 信息 |
-| 只有工程备份或两张引脚表 | 直接用[离线工具](references/offline-tools.md) | 读到板清单或可定位的差异 |
-| 想先试试，不连接真实项目 | 跳到[离线练习](#离线练习) | 找到示例里的错网 |
 
 菜单 5 用于安装到 Codex，只需执行一次。已安装技能或只使用独立脚本时可跳过。支持嘉立创 EDA **专业版**，标准版工程不适用。
 
@@ -76,13 +74,69 @@ python scripts/eda.py desktop --session SESSION_ID --pcb PCB_UUID
 python scripts/eda.py web --window WINDOW_ID --pcb PCB_UUID
 ```
 
-### 给助手的第一次任务
+## Codex 绘板对话
 
-建议选一块熟悉的练习板，先做一次只读检查。以下提示词可以直接复制。
+下面用一块 **STM32 双层控制板** 演示如何从已完成的原理图开始，让 Codex 分阶段摆件、布线和检查。假设已连接专业版桌面客户端，工程里已有板框和固定接口，助手可以调用编辑器的读写接口。对话中的位号、尺寸和检查结果均为教学示例。
 
-> 使用 $easyeda-pcb-craft，只读检查我当前打开的 PCB。先给出工程名、板名、PCB 文档和器件数。然后任选一组去耦电容，沿芯片供电脚、电容、地孔和参考面说明实际回流路径。把看不到的部分列为待核实。不要修改、保存、重铺或运行 DRC。
+### 第一轮 · 选对板，先摆件
 
-如果只看到工程和器件数量，说明已完成连接检查。要回答回流问题，助手还需要通过[编辑器接口](references/editor-operations.md)读取焊盘、走线、过孔与实铜。执行真实改板任务前，建议先对副本操作，并核对备份能否恢复。
+**用户**
+
+> $easyeda-pcb-craft 帮我画当前工程 Board1 的 PCB。原理图和封装已经定了，板子是 50 × 35 mm 的双层板。板框、两个安装孔、左侧电源口 J1、右侧 CAN 接口 J2 和底边下载口 J3 都不要动。先备份，再从原理图导入器件，摆好给我看，暂时不要在原板走线。
+
+**Codex**
+
+> 我核对了 Board1 关联的原理图和 PCB1，已导出修改前的工程备份。导入变更清单里只有新增器件，三个接口的位置和朝向都保留了。
+>
+> 我把稳压器 U2 放在 J1 旁，CAN 收发器 U3 放在 J2 旁，主控 U1 放在中间。晶振 Y1 和两颗负载电容靠近 U1 的振荡器引脚。俯视布局如下，示意图不按比例。
+>
+> ```text
+> ┌─────────────────────────────────────────────┐
+> │  ○            C5   Y1   C6               ○  │
+> │                                             │
+> │ J1 ── U2          U1          U3 ─ TVS ─ J2 │
+> │                                             │
+> │                   J3                        │
+> └─────────────────────────────────────────────┘
+> ```
+>
+> 在副本里试走 SWDIO 和 SWCLK 时，发现两根线会在 J3 前交叉。J3 是固定的，我建议把 U1 旋转 90°，让调试引脚朝下，再跟着移动晶振和去耦电容。原板还没加走线。
+
+### 第二轮 · 按实际约束完成布线
+
+**用户**
+
+> 可以转 U1。电源模块的位置我刚手调过，保留我的改动。现在继续布线，CANH 和 CANL 一起走，底层尽量留连续的地铜。去耦电容不要为了排成一行离供电脚太远。
+
+**Codex**
+
+> 我重新读取了你手调后的版本，给它单独留了备份。U2 和周围阻容的位置保持不变。旋转 U1 后，SWDIO 和 SWCLK 能从顶层直接接到 J3。
+>
+> 我先完成了晶振、去耦和稳压器的局部回路，再从 U3 沿保护器件接到 J2。CANH 和 CANL 在顶层并行，靠近焊盘时分开。终端电阻的支路单独检查，没有算进主线长度。
+>
+> 重铺后发现底层一根状态灯信号线把 CAN 下方的地铜切出了一道缝。我把这根线改到顶层沿灯组外侧走，重新铺铜后，CAN 主线下方的参考地已经连续。
+
+### 第三轮 · 整理丝印并验收
+
+**用户**
+
+> 把 J2 旁边的 CANH、CANL、GND 按实际针脚顺序标出来，再检查正反面丝印。跑一次原生 DRC，保存重开后告诉我还有什么没验证。先不导出生产文件。
+
+**Codex**
+
+> 已按 J2 的焊盘编号和网名放置标识，从插线方向复核了顺序。保存并重新打开 PCB1 后，检查结果如下。
+>
+> | 检查项 | 示例结果 |
+> |---|---|
+> | 保护范围 | 板框、两处安装孔、三个接口和你手调的电源区与布线前一致 |
+> | 电气检查 | 原生 PCB DRC 完成，0 项违规，未连接 0 项 |
+> | 铺铜与回流 | 已检查 CAN 下方参考地、主控去耦回路和稳压器地回路 |
+> | 工整度 | 分层复核了扇出、转角和孔位，正反面可见丝印未压住焊盘开窗 |
+> | 尚未验证 | 备份未实际恢复，仍需确认外壳插拔空间并实测电源温升和 CAN 通信 |
+>
+> 已按要求停在 PCB 验收阶段，未导出生产文件。
+
+换成自己的工程时，先把第一轮里的 **目标板、板框尺寸、固定对象和本轮允许修改的范围** 换掉。后续按实际读回结果继续，不能把示例里的零违规当作当前板的检查结果。
 
 ## 其他安装方式
 
@@ -116,41 +170,6 @@ python scripts/eda.py web --window WINDOW_ID --pcb PCB_UUID
 | 开关电源、电机驱动、热、过孔、开尔文采样与圆弧 | [功率与采样](references/power-sensing.md) |
 | 保护手改、查残线与泪滴、重建铺铜、调位号 | [局部改板](references/local-edits.md) |
 | DRC、视觉复核、Gerber、钻孔、BOM 与贴片坐标 | [验收与交付](references/verification.md) |
-| 比对原生快照、核对管脚网络 | [离线工具](references/offline-tools.md) |
-
-## 离线练习
-
-在任意临时文件夹中创建两份 UTF-8 纯文本文件。把下面的内容分别保存为 `sch.csv` 和 `pcb.csv`。示例使用相同的连接器和编号，只改变一处网络分配。
-
-**sch.csv**（原理图）
-
-```csv
-ref,pin,net
-J1,1,3V3
-J1,2,GND
-```
-
-**pcb.csv**（PCB）
-
-```csv
-ref,pin,net
-J1,1,3V3
-J1,2,5V
-```
-
-在技能目录运行 `python scripts/pincheck.py sch.csv pcb.csv`。若 CSV 放在其他位置，请传入对应路径。预期看到 `review_keys` 为 1，问题定位到 **J1 的 2 脚**，原因是 `conflicting_mapping`。此时退出码 1 表示发现差异。把练习用的 PCB 表第二脚改成 GND 后再试，预期为 0。真实工程应先核对设计意图，保留原始导出记录。
-
-## 不打开 EDA 也能做的检查
-
-在本目录运行以下命令。第一条只使用合成样本，后两条使用你自己提供的文件。
-
-```sh
-python -B -m unittest discover -s tests -v
-python -B scripts/pcb_diff.py list before.epro2
-python -B scripts/pincheck.py sch.csv pcb.csv
-```
-
-`pcb_diff.py diff` 可检查改板前后同一 PCB 的变化对象。原生读取仅覆盖特定的 `.epro2` 和 `.epru` 记录结构。`pincheck.py` 接受两份标准化清单，也支持从上述快照读取器件焊盘网络。请先看[格式、例子和退出码](references/offline-tools.md)。工具不能判定全板连通、备份可恢复或生产合格。
 
 ## 常见问题
 
