@@ -28,6 +28,21 @@ https://github.com/spiderman991/easyeda-pcb-craft.git
 
 使用网页版时，首次需[导入连接器并授权](references/quickstart.md#浏览器端)。画其他板子时，改一下第二段里的板型和要求即可。
 
+## 从引脚试摆到整组布线
+
+已有板子时，可以指定一组试走，先看它如何处理瓶颈。
+
+```text
+用 $easyeda-pcb-craft 读当前板，保留固定件和我手调过的区域。
+选最挤的一组引脚，带上相邻网络，比较两种摆件或扇出方案。
+标出谁挡住了出口、哪里会缩颈或换层，给出可以复查的坐标。
+这次只做离线试排，不改板，不运行 DRC。
+```
+
+[整板推演](references/floorplan.md) · [六类板图取证](references/board-patterns.md) · [嘉立创取点与落线](references/editor-recipes.md) · [按脚试摆](references/pin-placement.md) · [成组 45° 试布](references/channel-plan.md) · [拥挤时怎样调整布局](references/route-feedback.md) · [手改样板与整板验收](references/visual-review.md)
+
+试摆和折点工具只用 Python 3.9+ 标准库。输出是候选，需结合目标板的铜、孔、规则、回流和手改保护区复核。可按原有方式连接桌面端或网页版。
+
 ## 项目展示
 
 [![六层 FOC 电调、Portable Dock 扩展坞和 MP6540 四层圆板的 3D 预览](assets/boards-preview.png)](GALLERY.md)

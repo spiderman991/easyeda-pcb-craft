@@ -25,10 +25,17 @@ FILES = (
     "references/local-edits.md", "references/offline-tools.md",
     "references/placement-routing.md", "references/power-sensing.md",
     "references/quickstart.md", "references/verification.md",
+    "references/board-patterns.md", "references/editor-recipes.md",
+    "references/floorplan.md", "references/visual-review.md",
+    "references/pin-placement.md", "references/channel-plan.md", "references/route-feedback.md",
+    "scripts/place_by_pin.py", "scripts/channel_plan.py", "scripts/check_channel.py",
+    "scripts/read_placement.js",
     "scripts/eda.py", "scripts/install_skill.py", "scripts/pcb_diff.py",
     "scripts/pincheck.py", "scripts/web_runtime.py",
     "tests/test_eda.py", "tests/test_install_skill.py", "tests/test_pincheck.py",
     "tests/test_snapshots.py", "tests/test_web_runtime.py",
+    "tests/test_channel_plan.py", "tests/test_place_by_pin.py",
+    "tests/test_read_placement.py", "tests/test_check_channel.py",
 )
 
 
