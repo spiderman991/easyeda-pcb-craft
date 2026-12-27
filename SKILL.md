@@ -1,6 +1,6 @@
 ---
 name: easyeda-pcb-craft
-description: "连接嘉立创 EDA 专业版（LCEDA、EasyEDA Pro）桌面端或网页端，配置和诊断 lceda-pro、easyeda 与浏览器连接器。从原理图做 PCB、摆件试布、续线改板、整理铺铜与丝印、只读审板或准备投板。支持多板工程、手改样板、FOC 功率板、圆板开尔文采样、原生 DRC 排查及 .epro2 快照比对。纯原理图创作、标准版和其他 EDA 另选相应流程。"
+description: "在嘉立创 EDA 专业版（LCEDA、EasyEDA Pro）桌面端或网页端从原理图做 PCB、布局布线、续接手改、整理铺铜丝印、只读审板与投板复核。含 FOC 与开尔文采样、精密模拟、FPGA/DDR、射频与天线、IMU、USB-C 与以太网、音频触控等场景。支持 lceda-pro、easyeda 连接排查、原生 DRC 与 .epro2 快照比对。纯原理图创作、标准版和其他 EDA 另选相应流程。"
 license: MIT
 ---
 
@@ -43,6 +43,20 @@ license: MIT
 3. **整组试布。** 按[布局与布线](references/placement-routing.md)先放机械件、定位关键环路，再让最挤的代表通道与邻组同时试走。以实际焊盘检查扇出顺序、换层、参考铜和焊接空间，必要时回到摆件。功率转换、FOC、分流采样及圆弧另读[功率与采样](references/power-sensing.md)。
 4. **以小批次实施。** 修改前重读目标，若出现新手改，重新确定基线。按[局部改板与铜区](references/local-edits.md)处理同网支路、过孔、泪滴、实铜及丝印。先验证一组再推广。写入超时先停队列、核实迟到结果，再按差额处理。不要盲重发。
 5. **按本次任务验收。** 每组和最终版都按[复核与制造交付](references/verification.md)检查。电气和工整度分别给出结论。分层隐藏铜与文字看通道，恢复实铜看回流，正反面看丝印。需要修改时，完成后重新检查受影响项。写入后显式保存、安全重开、重新核验目标并回读，比较保护区。未执行或读不到的项目标明原因。
+
+## 按实际电路选择布局方法
+
+在移动器件前，先从原理图、器件后缀、装配变体和引脚功能辨认场景。只读当前模块用得到的专题。多类电路共板时，先用[共板取舍](references/mixed-board.md)找出会互相妨碍的两组路径，再决定谁先占用空间。资料中的尺寸只用于所引型号、叠层和工作模式。
+
+| 看到的电路 | 先决定什么 |
+|---|---|
+| [精密采集、桥式传感与微电流](references/precision-analog.md) | 识别 ADC 输入结构、基准返回、远端感测和保护环电位。先给采样端及基准留位置 |
+| [FPGA、BGA 与 DDR、OSPI、SDIO](references/digital-memory.md) | 从球号、字节组与采样源定扇出。核对拓扑、封装延迟及接收端预算后才调长 |
+| [无线、射频及 GNSS](references/rf-antennas.md) | 分开检查天线、模组主体与馈线。先确认哪部分要净空，哪部分要求保留连续地 |
+| [IMU、电子罗盘、温湿度](references/motion-environment.md) | 分辨机械应力、磁干扰、板上传热和壳内气流。把装配条件放进摆件判断 |
+| [USB-C、以太网及 ESD](references/wired-interfaces.md) | 追两种插接方向、保护接入及回流。分别核对 PHY 两侧、磁件下方和信号走廊 |
+| [I²S、D 类功放与触摸面板](references/audio-touch.md) | 先查负载回路、时钟、屏蔽网、触摸电极和排线的空间冲突 |
+| [电源、电机驱动与开尔文取样](references/power-sensing.md) | 从实际开关状态找换流环，再找取样点和首次共用铜的位置 |
 
 ## 从实测引脚到整组落线
 

@@ -43,6 +43,19 @@ https://github.com/spiderman991/easyeda-pcb-craft.git
 
 试摆和折点工具只用 Python 3.9+ 标准库。输出是候选，需结合目标板的铜、孔、规则、回流和手改保护区复核。可按原有方式连接桌面端或网页版。
 
+## 不同电路先看哪里
+
+| 手上的板子 | 布局时先解决的问题 |
+|---|---|
+| [精密 ADC、称重桥和微电流](references/precision-analog.md) | 同一电源网上，哪些电容真正服务于采样和基准？ |
+| [FPGA、DDR 和闪存](references/digital-memory.md) | 哪些引脚同组？算上封装延迟后应该给哪条线补长？ |
+| [Wi-Fi、蓝牙和 GNSS](references/rf-antennas.md) | 天线下方该挖空还是保留完整地？ |
+| [惯导、电子罗盘和温湿度](references/motion-environment.md) | 哪些位置易受振动、电机电流和壳内热风影响？ |
+| [USB-C 和以太网](references/wired-interfaces.md) | 正反插都能用吗？变压器禁铜与信号参考面怎样兼顾？ |
+| [音频功放和电容触摸](references/audio-touch.md) | 喇叭回路、触摸屏蔽和显示屏排线怎样错开？ |
+
+同一块板同时具备几种功能时，参见[多模块共板的布局取舍](references/mixed-board.md)。每篇都区分样板实测或资料建议、可迁移的方法和本板仍需复核的条件。
+
 ## 项目展示
 
 [![六层 FOC 电调、Portable Dock 扩展坞和 MP6540 四层圆板的 3D 预览](assets/boards-preview.png)](GALLERY.md)
