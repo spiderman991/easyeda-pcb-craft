@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="544" viewBox="0 0 1080 544" role="img" aria-labelledby="title desc">
+  <title id="title">Glasgow revD1 的 DQS0 在底层越过五条顶层信号</title>
+  <desc id="desc">图中按板坐标重绘六段 DQS0 和相邻的五条顶层线。白点为投影交会，绿色为两个附近的地孔。各信号在不同层，原板没有因此短路。</desc>
+  <rect width="1080" height="544" rx="15" fill="#101e30"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#edf5fc">
+    <text x="32" y="45" font-size="25" font-weight="bold">两孔之间的 2.893 mm</text>
+    <text x="1048" y="43" text-anchor="end" font-size="18" fill="#bcd0e2">Glasgow revD1　/　U8.N16 → U11.C3</text>
+    <path d="M32 65H1048M32 481H1048" stroke="#405268"/>
+    <svg x="32" y="84" width="618" height="380" viewBox="168.25 108.92 5.41 3.33" preserveAspectRatio="xMidYMid meet" overflow="hidden">
+      <rect x="168.25" y="108.92" width="5.41" height="3.33" fill="#192d44"/>
+      <g stroke-width=".09" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g stroke="#fa927d">
+          <path d="M168.370001 110.515H171.529999L175.760667 106.284332"/>
+          <path d="M168.675 111.01L168.98 110.705L171.6087 110.705001L175.970001 106.3437"/>
+          <path d="M170.274999 111.010001L170.37 110.915L171.6687 110.914999L176.274999 106.308701"/>
+          <path d="M166.579999 111.315H170.84L170.934999 111.220001"/>
+          <path d="M168.18 111.505H170.401337L170.486337 111.59L173.475 111.590001L174.855001 110.21"/>
+        </g>
+        <path stroke="#6acbf8" d="M171.83 109.6L171.765 109.665L171.765001 110.025L170.875001 110.915L170.808663 110.914999L170.274999 111.448663L170.275 111.81"/>
+      </g>
+      <g stroke-width=".05" stroke="#6acbf8" fill="#101e30">
+        <circle cx="170.275" cy="111.81" r=".125"/>
+        <circle cx="171.83" cy="109.6" r=".125"/>
+        <g stroke="#5ad9b8">
+          <circle cx="169.475" cy="111.810001" r=".125"/>
+          <circle cx="172.22" cy="109.34" r=".125"/>
+        </g>
+      </g>
+      <g fill="white" stroke="#152b40" stroke-width=".014">
+        <circle cx="171.275" cy="110.515" r=".048"/>
+        <circle cx="171.085" cy="110.705" r=".048"/>
+        <circle cx="170.85" cy="110.915" r=".048"/>
+        <circle cx="170.408663" cy="111.315" r=".048"/>
+        <circle cx="170.275" cy="111.505" r=".048"/>
+      </g>
+      <g font-size=".146">
+        <text x="168.43" y="109.25" fill="#bcd0e2">顶视投影</text>
+        <path d="M168.45 109.56H169.45M168.45 109.51V109.61M169.45 109.51V109.61" stroke="#bcd0e2" stroke-width=".014"/>
+        <text x="169.58" y="109.61" fill="#bcd0e2">1 mm</text>
+        <text x="171.55" y="109.43" fill="#6acbf8">B</text>
+        <text x="170.51" y="111.92" fill="#6acbf8">A　U8.N16</text>
+      </g>
+    </svg>
+    <g transform="translate(688 0)">
+      <text y="116" font-size="19" font-weight="bold" fill="#fa927d">顶层  F.Cu</text>
+      <text y="151" font-size="18">从 B 往 A，依次经过</text>
+      <text y="184" font-size="18">DQ3、DQ2、DQ4、CK1、DQ15</text>
+      <text y="236" font-size="19" font-weight="bold" fill="#6acbf8">底层  B.Cu</text>
+      <text y="271" font-size="18">DQS0 由六段直线连接两孔。</text>
+      <text y="304" font-size="18">若原样移回顶层，白点处会相交。</text>
+      <text y="356" font-size="19" font-weight="bold" fill="#5ad9b8">邻近地孔  GND</text>
+      <text y="391" font-size="18">A 到左侧地孔约 0.800 mm</text>
+      <text y="424" font-size="18">B 到右上地孔约 0.469 mm</text>
+    </g>
+    <text x="32" y="517" font-size="17" fill="#bcd0e2">按原生板图重绘局部，省略其余图元。白点表示跨层投影交会，原板在这些位置分层通过。</text>
+  </g>
+</svg>

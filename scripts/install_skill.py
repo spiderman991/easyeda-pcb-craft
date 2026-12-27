@@ -15,15 +15,18 @@ TARGETS = ("codex", "project", "claude")
 # Keep this list explicit. A working copy may also contain board data or local scripts.
 FILES = (
     ".gitignore", "LICENSE", "README.md", "GALLERY.md", "SKILL.md", "START.cmd",
-    "agents/openai.yaml",
+    "agents/openai.yaml", "pytest.ini",
     "assets/boards-preview.png", "assets/foc-front-3d.png", "assets/foc-back-3d.png",
     "assets/foc-top-layer.png", "assets/foc-inner-layer.png", "assets/dock-layout.png",
     "assets/dock-3d.png", "assets/mp6540-front-3d.png", "assets/mp6540-back-3d.png",
     "assets/mp6540-pcb.png", "assets/mp6540-schematic.png", "assets/foc-6-layer-pcb.png",
     "assets/stspin32g4-schematic.png", "assets/three-phase-bridge.png",
+    "assets/dqs-projection.svg", "assets/fanout-pitch.svg",
     "references/editor-operations.md", "references/examples.md", "references/intake.md",
     "references/local-edits.md", "references/offline-tools.md",
     "references/placement-routing.md", "references/power-sensing.md",
+    "references/emc.md", "references/power-integrity.md",
+    "references/routing-aesthetics.md", "references/board-tradeoffs.md",
     "references/quickstart.md", "references/verification.md",
     "references/board-patterns.md", "references/editor-recipes.md",
     "references/floorplan.md", "references/visual-review.md",
@@ -32,13 +35,14 @@ FILES = (
     "references/wired-interfaces.md", "references/audio-touch.md", "references/mixed-board.md",
     "references/pin-placement.md", "references/channel-plan.md", "references/route-feedback.md",
     "scripts/place_by_pin.py", "scripts/channel_plan.py", "scripts/check_channel.py",
-    "scripts/read_placement.js",
+    "scripts/read_placement.js", "scripts/pdn_budget.py", "scripts/project_traces.py",
     "scripts/eda.py", "scripts/install_skill.py", "scripts/pcb_diff.py",
     "scripts/pincheck.py", "scripts/web_runtime.py",
     "tests/test_eda.py", "tests/test_install_skill.py", "tests/test_pincheck.py",
     "tests/test_snapshots.py", "tests/test_web_runtime.py",
     "tests/test_channel_plan.py", "tests/test_place_by_pin.py",
     "tests/test_read_placement.py", "tests/test_check_channel.py",
+    "tests/test_pdn_budget.py", "tests/test_project_traces.py",
 )
 
 

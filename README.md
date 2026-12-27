@@ -28,7 +28,28 @@ https://github.com/spiderman991/easyeda-pcb-craft.git
 
 使用网页版时，首次需[导入连接器并授权](references/quickstart.md#浏览器端)。画其他板子时，改一下第二段里的板型和要求即可。
 
-## 从引脚试摆到整组布线
+## 已有 PCB，先让 AI 审一遍
+
+```text
+用 $easyeda-pcb-craft 只读检查当前 PCB，不保存、不重铺、不跑 DRC。
+从一个外部端口或开关节点追踪 EMC 干扰和回流路径。
+选一条关键电源，从负载引脚反查供回压降和去耦，缺少参数时列出缺项。
+找一组值得整理的线，用图层和坐标说明哪些弯或过孔可以优化、哪些要保留。
+把板图上能确认的事实、计算假设和需要实测的项目分开写。
+```
+
+| 想解决的问题 | 从真实工程学什么 |
+|---|---|
+| [EMC · 插拔复位、PWM 干扰、线束辐射](references/emc.md) | Glasgow USB-C 的两条入口走法不同。沿保护前的路径和地孔查到实际参考铜，再设计对照试验 |
+| [PI · 负载一变就掉压](references/power-integrity.md) | 从 Feather RP2040 和 MAX98357A 追到供电脚。附可运行的压降、目标阻抗与有效容量算例 |
+| [布线美学 · 转角、孔列、调长](references/routing-aesthetics.md) | 对照错开的首弯、等间距差分弯和跨层短线，量清改变几何的代价 |
+
+[![Glasgow 的一段底层短线为何保留两次换层](assets/dqs-projection.svg)](references/board-tradeoffs.md)
+
+[看 VESC 与 Glasgow 的完整推演](references/board-tradeoffs.md) · [看首弯错开的净距对比](assets/fanout-pitch.svg)
+
+<details>
+<summary>进阶用法 · 从引脚试摆到整组布线</summary>
 
 已有板子时，可以指定一组试走，先看它如何处理瓶颈。
 
@@ -55,6 +76,8 @@ https://github.com/spiderman991/easyeda-pcb-craft.git
 | [音频功放和电容触摸](references/audio-touch.md) | 喇叭回路、触摸屏蔽和显示屏排线怎样错开？ |
 
 同一块板同时具备几种功能时，参见[多模块共板的布局取舍](references/mixed-board.md)。每篇都区分样板实测或资料建议、可迁移的方法和本板仍需复核的条件。
+
+</details>
 
 ## 项目展示
 

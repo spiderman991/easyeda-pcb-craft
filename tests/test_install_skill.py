@@ -4,17 +4,37 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.parse import unquote, urlsplit
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "install_skill.py"
 SPEC = importlib.util.spec_from_file_location("install_skill", SCRIPT)
 installer = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(installer)
+
+
+class PackageTests(unittest.TestCase):
+    def test_installed_references_resolve_inside_package(self):
+        root = SCRIPT.parents[1]
+        manifest = set(installer.FILES)
+        self.assertEqual(len(manifest), len(installer.FILES))
+        for name in manifest:
+            path = root / name
+            self.assertTrue(path.is_file(), name)
+            if not name.endswith(".md"):
+                continue
+            for link in re.findall(r"\]\(([^)\s]+)\)", path.read_text(encoding="utf-8")):
+                target = urlsplit(link)
+                if target.scheme or not target.path:
+                    continue
+                local = (path.parent / unquote(target.path)).resolve().relative_to(root)
+                self.assertIn(local.as_posix(), manifest, f"{name} -> {link}")
 
 
 class InstallTests(unittest.TestCase):

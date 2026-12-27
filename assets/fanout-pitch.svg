@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="484" viewBox="0 0 1080 484" role="img" aria-labelledby="title desc">
+  <title id="title">三条线转过 45° 时，首弯错开可以保留间距</title>
+  <desc id="desc">同样的出脚和水平间距。将首弯由对齐改为逐线错开 0.1715 毫米，斜段铜边净距从约 0.1050 增大到 0.2263 毫米。</desc>
+  <rect width="1080" height="484" rx="15" fill="#101e30"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#edf5fc">
+    <text x="34" y="44" font-size="25" font-weight="bold">首弯看法向净距</text>
+    <text x="1046" y="43" text-anchor="end" font-size="17" fill="#bcd0e2">同一比例　线宽 0.1778 mm　出脚节距 0.400 mm</text>
+    <path d="M34 65H1046M540 85V407M34 425H1046" stroke="#405268"/>
+    <g transform="translate(42 80)">
+      <text y="28" font-size="21" font-weight="bold" fill="#ffbb86">首弯对齐</text>
+      <text y="57" font-size="17" fill="#bcd0e2">假设方案</text>
+      <g transform="translate(10 -15)" fill="none" stroke-width="23.114" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M320 44V134L230 224H20" stroke="#90caff"/>
+        <path d="M372 44V134L232.47 273.53H20" stroke="#5ad9bf"/>
+        <path d="M424 44V134L234.94 323.06H20" stroke="#ffc671"/>
+      </g>
+      <path d="M269 119H466" fill="none" stroke="#f5faff" stroke-dasharray="5 5" stroke-width="2"/>
+      <g fill="#101e30" stroke="#fff" stroke-width="1.5">
+        <circle cx="330" cy="119" r="4"/><circle cx="382" cy="119" r="4"/><circle cx="434" cy="119" r="4"/>
+      </g>
+      <text y="147" font-size="17" fill="#bcd0e2">斜段净距</text>
+      <text y="178" font-size="26" font-weight="bold">0.1050 mm</text>
+      <path d="M171 168H238L281 168L307 194" fill="none" stroke="#fff" stroke-width="2"/>
+    </g>
+    <g transform="translate(577 80)">
+      <text y="28" font-size="21" font-weight="bold" fill="#75e3ca">首弯逐根错开</text>
+      <text y="57" font-size="17" fill="#bcd0e2">每次错开 0.1715 mm</text>
+      <g transform="translate(10 -15)" fill="none" stroke-width="23.114" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M320 44V111.705L207.705 224H20" stroke="#90caff"/>
+        <path d="M372 44V134L232.47 273.53H20" stroke="#5ad9bf"/>
+        <path d="M424 44V156.295L257.235 323.06H20" stroke="#ffc671"/>
+      </g>
+      <path d="M269 96.705H330M347 119H382M399 141.295H466" fill="none" stroke="#f5faff" stroke-dasharray="5 5" stroke-width="2"/>
+      <g fill="#101e30" stroke="#fff" stroke-width="1.5">
+        <circle cx="330" cy="96.705" r="4"/><circle cx="382" cy="119" r="4"/><circle cx="434" cy="141.295" r="4"/>
+      </g>
+      <text y="147" font-size="17" fill="#bcd0e2">斜段净距</text>
+      <text y="178" font-size="26" font-weight="bold">0.2263 mm</text>
+      <path d="M171 168H258.705L295.8525 205.1475" fill="none" stroke="#fff" stroke-width="2"/>
+    </g>
+    <text x="34" y="461" font-size="17" fill="#bcd0e2">按 Feather RP2040 的局部节距构造示意，省略焊盘和邻线。两图水平主段的中心距均为 0.381 mm。</text>
+  </g>
+</svg>
