@@ -58,6 +58,34 @@ class InstallTests(unittest.TestCase):
             context.start()
             self.addCleanup(context.stop)
 
+    def test_dsh_coexists_with_codex_and_claude(self):
+        with patch.dict(os.environ, {"DSH_HOME": ""}):
+            target = self.home / ".dsh" / "skills" / installer.NAME
+            self.assertEqual(installer.install("deepseek", True)["status"], "would_install")
+            self.assertFalse(target.exists())
+            for name, path in (("codex", self.default),
+                               ("claude", self.home / ".claude" / "skills" / installer.NAME),
+                               ("deepseek", target)):
+                result = installer.install(name)
+                self.assertEqual(result["path"], str(path))
+                self.assertEqual(result["status"], "installed")
+                self.assertTrue((path / "scripts/channel_plan.py").is_file())
+            self.assertEqual(installer.install("dsh")["status"], "unchanged")
+            (target / "SKILL.md").write_bytes(b"custom")
+            with self.assertRaises(RuntimeError):
+                installer.install("deepseek")
+            self.assertEqual((target / "SKILL.md").read_bytes(), b"custom")
+            self.assertEqual(installer.install()["status"], "unchanged")
+            self.assertEqual(installer.install("claude")["status"], "unchanged")
+
+    def test_dsh_home_override(self):
+        with patch.dict(os.environ, {"DSH_HOME": str(self.custom)}):
+            r = installer.install("dsh")
+            self.assertEqual(Path(r["path"]), self.custom / "skills" / installer.NAME)
+        with patch.dict(os.environ, {"DSH_HOME": "relative"}):
+            with self.assertRaises(ValueError):
+                installer.install("deepseek")
+
     def test_dry_run_does_not_create_directories(self):
         result = installer.install(dry_run=True)
         self.assertEqual(result["status"], "would_install")

@@ -10,6 +10,7 @@
 
 | 智能体 | 在仓库根目录执行 |
 |---|---|
+| DeepSeek Harness | `python -B scripts/install_skill.py --target deepseek`（别名 `dsh`，菜单 7） |
 | Codex | `python -B scripts/install_skill.py --target codex` |
 | Claude Code | `python -B scripts/install_skill.py --target claude` |
 | 其他支持 [Agent Skills](https://agentskills.io/) 的工具 | 按工具的技能安装说明导入完整目录，确保入口为 `easyeda-pcb-craft/SKILL.md` |
@@ -17,6 +18,20 @@
 **验证安装**　安装器返回 `installed` 或 `unchanged` 后，进入返回的 `path` 目录，确认能读取 `SKILL.md`，并运行 `python -B scripts/eda.py --help`。用其他工具时在实际安装目录做相同检查。报告安装位置和检查结果。只安装时到此结束，无需连接或操作工程。新开对话后即可使用[首页的画板指令](../README.md)。
 
 安装器遇到不同版本会保留原件。请先对比差异，保留本地修改，避免重复安装。仅想给单个 Codex 项目安装时，在目标项目根目录用安装脚本的绝对路径加 `--target project`，会写入该项目的 `.agents/skills/`。所有安装目标均支持 `--dry-run` 预演。
+
+### DeepSeek Harness 的技能发现
+
+默认安装到 `~/.dsh/skills/easyeda-pcb-craft`。自定义 DSH 主目录时，安装终端中的 `DSH_HOME` 需为与宿主一致的绝对路径。需要仅限当前项目时，在项目根目录使用安装脚本的绝对路径并传 `--target project`，放入 `.agents/skills`。这也是 Codex 可以发现的项目目录。不要把整个仓库再嵌套一层。
+
+按[官方技能目录规则](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.zh.md)，项目内 `.dsh/skills` 和 `.agents/skills` 优先于用户安装。若版本不一致，先核对实际加载路径。只有 Codex 的 `~/.codex/skills` 或 Claude Code 的 `~/.claude/skills` 副本时，请单独安装到 DSH。安装不等于连接编辑器，也不需要 DSH Baton。
+
+在新会话中可这样验证，不需要打开板图或授权改板。
+
+> 用技能工具加载 easyeda-pcb-craft。读取电源完整性专题，使用随包脚本复算里面的增载例子，报告动态余量、目标阻抗和容量估计。只使用示例，不连接 EDA，不改文件。
+
+对照[算例](power-integrity.md)，应得 30 mV、20 mΩ 和 150 µF。若只能读文档，不能执行脚本，应说明限制，不能把手算称作运行结果。需要本机终端时按当前工作区授权。不要在公开日志中贴出私人路径、工程数据和凭据。
+
+**离线实测范围**　2026-12-28 在 Windows 的 DeepSeek Harness 桌面版（主程序文件版本 0.3.0.0）用两个新会话验证了用户目录发现、读取专题、执行 Python 和识别非零退出。另一次预算使用 82 mV、预留 12 mV、3 A、供回 6/4 mΩ、增量 2 A、3 µs、边沿 10 mV，得到 40 mV、20 mΩ、200 µF。三根底层同向线在 0.6 mm 节距和 0.18 mm 线宽下得到 0.42 mm 最小净距，反转外侧终点返回 no_plan。以上使用合成输入，未验证真实 EDA 写入、保存或 DRC。
 
 ## 连接编辑器
 

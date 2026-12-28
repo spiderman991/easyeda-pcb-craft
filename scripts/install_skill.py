@@ -11,7 +11,7 @@ import tempfile
 
 NAME = "easyeda-pcb-craft"
 SOURCE = Path(__file__).resolve().parents[1]
-TARGETS = ("codex", "project", "claude")
+TARGETS = ("codex", "project", "claude", "deepseek", "dsh")
 # Keep this list explicit. A working copy may also contain board data or local scripts.
 FILES = (
     ".gitignore", "LICENSE", "README.md", "GALLERY.md", "SKILL.md", "START.cmd",
@@ -47,6 +47,11 @@ FILES = (
 
 
 def _destination(target):
+    if target in ("deepseek", "dsh"):
+        home = Path(os.environ.get("DSH_HOME") or Path.home() / ".dsh").expanduser()
+        if not home.is_absolute():
+            raise ValueError("DSH_HOME 必须为绝对路径")
+        return home / "skills" / NAME
     if target == "project":
         return Path.cwd() / ".agents" / "skills" / NAME
     if target == "claude":
@@ -116,7 +121,7 @@ def install(target="codex", dry_run=False):
 def main():
     parser = argparse.ArgumentParser(description="安装 easyeda-pcb-craft 技能，不下载其他软件。")
     parser.add_argument("--target", choices=TARGETS, default="codex",
-                        help="codex 为当前用户，project 为当前工作目录，claude 为 Claude 用户目录")
+                        help="codex、claude、deepseek（别名 dsh）按用户安装，project 安装到当前工作目录")
     parser.add_argument("--dry-run", action="store_true", help="检查目标和文件差异，不写入")
     args = parser.parse_args()
     try:

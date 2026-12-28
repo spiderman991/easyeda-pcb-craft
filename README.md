@@ -4,7 +4,7 @@
 
 目前已支持通过 **[嘉立创官方 lceda-pro](https://prodocs.lceda.cn/cn/api/guide/cli.html)** 连接桌面客户端。后续将进一步扩展基于该官方接口的自动布局、布线和改板复核能力。
 
-适用于 **Codex、Claude Code** 等能在本机执行命令的智能体。点击代码框右上角的**复制按钮**，把整段话发给它。已安装可直接看第 2 步。
+适用于 **DeepSeek Harness、Codex、Claude Code** 等能在本机执行命令的智能体。点击代码框右上角的**复制按钮**，把整段话发给它。已安装可直接看第 2 步。
 
 ## 1. 安装 Skill（只需一次）
 
@@ -15,6 +15,8 @@ https://github.com/spiderman991/easyeda-pcb-craft.git
 请下载完整仓库，按 references/quickstart.md 完成安装和验证。
 保留已有修改，告诉我安装位置和验证结果。暂时不要改动工程。
 ```
+
+Windows 双击 `START.cmd`，选 **7** 安装到 DeepSeek Harness，选 **5** 安装到 Codex，选 **8** 安装到 Claude Code。命令行可在仓库根目录执行 `python -B scripts/install_skill.py --target deepseek`。安装后新开会话，输入「使用 easyeda-pcb-craft」，让助手先说明它读到了哪些参考资料。[分平台安装与验证](references/quickstart.md)
 
 ## 2. 画一块双层 FOC 驱动板
 

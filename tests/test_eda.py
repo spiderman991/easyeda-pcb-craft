@@ -10,6 +10,18 @@ with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "scrip
 
 
 class CliTests(unittest.TestCase):
+    def test_install_menu_targets(self):
+        for choice, expected in (("5", "codex"), ("7", "deepseek"), ("8", "claude")):
+            with patch("builtins.input", return_value=choice), patch("builtins.print"), \
+                    patch.object(eda, "install") as install:
+                eda.execute(eda.menu())
+                install.assert_called_once_with(expected, dry_run=False)
+
+    def test_install_dsh_preview(self):
+        with patch.object(eda, "install") as install:
+            eda.execute(["install", "--target", "dsh", "--dry-run"])
+            install.assert_called_once_with("dsh", dry_run=True)
+
     def setUp(self):
         self.active = {"documentType": "pcb", "projectUuid": "project", "documentUuid": "board",
                        "tabId": "tab"}

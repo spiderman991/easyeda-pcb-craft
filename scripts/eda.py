@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 import web_runtime
+from install_skill import TARGETS, install
 
 
 class Problem(RuntimeError):
@@ -308,9 +309,13 @@ def menu():
           "  4  诊断两个服务\n"
           "  5  把本技能安装到 Codex 用户目录\n"
           "  6  启动已安装的网页服务\n"
+          "  7  把本技能安装到 DeepSeek Harness 用户目录\n"
+          "  8  把本技能安装到 Claude Code 用户目录\n"
           "  0  退出")
     choice = input("请输入数字并按回车 > ").strip()
     options = {"1": "desktop", "2": "setup-web", "3": "web", "4": "doctor", "5": "install", "6": "start-web"}
+    if choice in ("7", "8"):
+        return ["install", "--target", {"7": "deepseek", "8": "claude"}[choice]]
     if choice in ("0", ""):
         return []
     check(choice in options, "没有这个选项。")
@@ -345,7 +350,7 @@ def interactive():
                 print("启用 EDA Agent Connector，在配置里打开“允许外部交互”。")
                 print("打开 https://pro.lceda.cn/editor 中的目标 PCB，再选 3。")
             elif args[0] == "install":
-                print("技能已就绪，请在新会话中使用 $easyeda-pcb-craft。")
+                print("技能已就绪，请在新会话中明确要求使用 easyeda-pcb-craft。")
                 print(result["path"])
             else:
                 if args[0] in ("desktop", "web"):
@@ -362,7 +367,9 @@ def execute(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor", help="诊断桌面和网页服务，不启动网页服务")
-    commands.add_parser("install", help="安装到 Codex 用户目录，其他目标用 install_skill.py")
+    setup_skill = commands.add_parser("install", help="安装技能，默认 Codex")
+    setup_skill.add_argument("--target", choices=TARGETS, default="codex")
+    setup_skill.add_argument("--dry-run", action="store_true", help="仅检查，不写文件")
     setup = commands.add_parser("setup-web", help="下载并校验网页端配套工具，默认启动本地服务")
     setup.add_argument("--from-dir", type=Path, help="改用本地 Release 文件，不下载")
     setup.add_argument("--prepare-only", action="store_true", help="只备好文件，不启动服务")
@@ -378,8 +385,7 @@ def execute(argv):
     if args.command == "doctor":
         return doctor()
     if args.command == "install":
-        from install_skill import install
-        return install()
+        return install(args.target, dry_run=args.dry_run)
     if args.command == "setup-web":
         return setup_web(args.from_dir, args.prepare_only)
     if args.command == "start-web":
