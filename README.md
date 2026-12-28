@@ -1,5 +1,9 @@
 # 让 AI 帮你画 PCB · 嘉立创 EDA 专业版
 
+`easyeda-pcb-craft` 是一款基于 **[easyeda-agent](https://github.com/zhoushoujianwork/easyeda-agent)** 的 PCB 设计 Skill，帮助 AI 在嘉立创 EDA 专业版中完成元件布局、走线优化和设计审查。
+
+目前已支持通过 **[嘉立创官方 lceda-pro](https://prodocs.lceda.cn/cn/api/guide/cli.html)** 连接桌面客户端。后续将进一步扩展基于该官方接口的自动布局、布线和改板复核能力。
+
 适用于 **Codex、Claude Code** 等能在本机执行命令的智能体。点击代码框右上角的**复制按钮**，把整段话发给它。已安装可直接看第 2 步。
 
 ## 1. 安装 Skill（只需一次）
